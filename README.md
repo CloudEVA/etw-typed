@@ -4,6 +4,10 @@ Typed Kernel-Network, Kernel-Process and DNS-Client events from a single real-ti
 
 64-bit Windows only.
 
+```sh
+cargo add etw-typed
+```
+
 Starting a session requires the right to control ETW sessions, which an elevated terminal has. A live session sees the image paths, DNS names and endpoints of every process on the PC. This example only counts events and prints none of that. `examples/tail.rs` prints every event.
 
 ```rust,no_run

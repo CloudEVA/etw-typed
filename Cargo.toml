@@ -1,8 +1,8 @@
 [package]
 name = "etw-typed"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.88"
 description = "Typed network, process and DNS events from a single real-time ETW session"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/CloudEVA/etw-typed"

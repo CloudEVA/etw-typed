@@ -1,4 +1,5 @@
-//! No payload may make a parser panic: `cargo +nightly fuzz run parse --sanitizer none`.
+//! No payload may make a parser panic: `cargo +nightly fuzz run parse`. On Windows the address sanitizer's
+//! DLL from the MSVC tools has to be on the path.
 
 #![no_main]
 

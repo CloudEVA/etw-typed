@@ -65,4 +65,9 @@ jobs:
           rustup toolchain install nightly --profile minimal --no-self-update
           cargo install cargo-fuzz --locked
       - name: Fuzz
-        run: cargo +nightly fuzz run parse --sanitizer none -- -max_total_time=60
+        run: |
+          # the address sanitizer's DLL ships with the compiler and is not on the path
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $tools = Get-ChildItem "$vs\VC\Tools\MSVC" | Sort-Object Name | Select-Object -Last 1
+          $env:PATH = "$($tools.FullName)\bin\Hostx64\x64;$env:PATH"
+          cargo +nightly fuzz run parse -- -max_total_time=60

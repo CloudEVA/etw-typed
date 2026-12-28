@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: read
@@ -17,7 +19,7 @@ jobs:
       matrix:
         toolchain: ["1.88", "1.100", stable]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Toolchain
         run: |
           rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt --component clippy --no-self-update
@@ -34,3 +36,33 @@ jobs:
           cargo test
       - name: Docs
         run: cargo doc --no-deps
+
+  audit:
+    name: Advisories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Audit
+        run: |
+          cargo install cargo-audit --locked
+          cargo audit
+
+  live:
+    name: Live session
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Test
+        run: cargo test --test session -- --ignored --test-threads=1
+
+  fuzz:
+    name: Fuzz parsers
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Toolchain
+        run: |
+          rustup toolchain install nightly --profile minimal --no-self-update
+          cargo install cargo-fuzz --locked
+      - name: Fuzz
+        run: cargo +nightly fuzz run parse --sanitizer none -- -max_total_time=60

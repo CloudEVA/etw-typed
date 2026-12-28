@@ -1,0 +1,29 @@
+[package]
+name = "etw-typed"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Typed network, process and DNS events from a single real-time ETW session"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/CloudEVA/etw-typed"
+keywords = ["etw", "windows", "network", "process", "dns"]
+categories = ["os::windows-apis", "network-programming"]
+publish = false
+
+[package.metadata.docs.rs]
+targets = ["x86_64-pc-windows-msvc"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dependencies]
+windows-sys = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_Time",
+] }
+zeroize = "1.9.2"
